@@ -1,6 +1,5 @@
 import logging
-
-from telegram.ext import Application, CommandHandler, MessageHandler, filters
+from telegram import Application, CommandHandler, MessageHandler, filters
 
 from bot.config import load_settings
 from bot.conversation import ConversationStore
@@ -16,7 +15,7 @@ from bot.handlers import (
 )
 
 
-async def _close_deepseek_client(app: Application) -> None:
+async def _close_deepseek_client(app:Application) -> None:
     deepseek_client: DeepSeekClient = app.bot_data["deepseek_client"]
     await deepseek_client.close()
 
